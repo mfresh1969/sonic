@@ -18,4 +18,4 @@ Mail for the domain stays on 20i StackMail: its MX, SPF, DMARC and StackMail CNA
 
 ## Status
 
-Preview only. Go live once the Cloudflare zone is active: onboard Email Sending, delete the old 20i website A/AAAA records (@, www, *), uncomment `routes` in `wrangler.jsonc`, push, turn on Always Use HTTPS. Mail stays on 20i, so keep the 20i package.
+Live on Cloudflare since 30 December 2026. Mail for the domain is still on 20i, so keep the 20i package.

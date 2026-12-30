@@ -20,11 +20,10 @@
     "CONTACT_FROM": "website@sonictranscriptions.com",
     "THANKS_PATH": "/contact-sonic/"
   },
-  // Go live: uncomment once the Cloudflare zone is active and the old 20i A/AAAA records are deleted.
-  // "routes": [
-  //   { "pattern": "sonictranscriptions.com", "custom_domain": true },
-  //   { "pattern": "www.sonictranscriptions.com", "custom_domain": true }
-  // ],
+  "routes": [
+    { "pattern": "sonictranscriptions.com", "custom_domain": true },
+    { "pattern": "www.sonictranscriptions.com", "custom_domain": true }
+  ],
   "workers_dev": true,
   "observability": { "enabled": true }
 }
