@@ -1,0 +1,20 @@
+{
+  "name": "Sonic Transcriptions",
+  "url": "https://sonictranscriptions.com",
+  "lang": "en-GB",
+  "description": "First-class transcripts and post-production scripts for the TV and media industry throughout the UK. Based in Bristol.",
+  "phone": "07957 567 823",
+  "phoneHref": "tel:+447957567823",
+  "email": "sonictranscriptions@gmail.com",
+  "address": ["Clarendon Road", "Redland", "Bristol", "BS6 7EX"],
+  "nav": [
+    { "label": "About Sonic", "url": "/" },
+    { "label": "Transcription & Script Styles", "url": "/transcription-script-styles/" },
+    { "label": "Pricing", "url": "/pricing/" },
+    { "label": "Upload & Requirements", "url": "/upload-requirements/" },
+    { "label": "Testimonials", "url": "/testimonials/" },
+    { "label": "Contact Sonic", "url": "/contact-sonic/" }
+  ],
+  "uploadWidget": "https://www.transfernow.net/widgets/6075367997571072",
+  "turnstileSiteKey": "0x4AAAAAAHJOPSZOH5p_TlF9"
+}

@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+title: Testimonials
+seoTitle: "Sonic Transcriptions: Testimonials"
+description: See what some of our satisfied customers have had to say about our services!
+permalink: /testimonials/
+banner: type
+---
+<h1>Testimonials</h1>
+<div class="cols cols--3">
+  {% for t in testimonials %}<figure class="quote"><blockquote>“{{ t.quote }}”</blockquote><figcaption><strong>{{ t.name }}</strong><br>{{ t.role }}</figcaption></figure>
+  {% endfor %}
+</div>

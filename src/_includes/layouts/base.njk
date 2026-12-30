@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set pageTitle = seoTitle or (title + " | " + site.name) %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+  <meta property="og:image" content="{{ '/assets/img/share.jpg' | absoluteUrl(site.url) }}">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ build.version }}">
+  {% if page.url == "/" %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"{{ site.name }}","url":"{{ site.url }}/","telephone":"+447957567823","email":"{{ site.email }}","image":"{{ site.url }}/assets/img/share.jpg","address":{"@type":"PostalAddress","streetAddress":"Clarendon Road, Redland","addressLocality":"Bristol","postalCode":"BS6 7EX","addressCountry":"GB"}}
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <header class="site-header">
+    <a class="logo" href="/"><img src="/assets/img/logo.png" alt="{{ site.name }}" width="203" height="87"></a>
+    <nav aria-label="Main menu">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="visually-hidden">Menu</span><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><path fill="currentColor" d="M0 0h28v3H0zM0 8.5h28v3H0zM0 17h28v3H0z"/></svg></button>
+      <ul class="menu" id="menu">
+        {% for item in site.nav %}<li><a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+  {% if banner %}<img class="banner" src="/assets/img/{{ banner }}.webp" alt="" width="883" height="252" fetchpriority="high">{% endif %}
+  <main id="content" class="wrap{% if wide %} wrap--wide{% endif %}">
+{{ content | safe }}
+    {% if not noContactLine %}<p class="contact-line">Contact {{ site.name }} on <a class="plain" href="{{ site.phoneHref }}">{{ site.phone }}</a> or email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+  </main>
+  <footer class="site-footer"><p>© {{ build.date.getFullYear() }} | {{ site.name }} | Site build by RobWyborn</p></footer>
+  <script src="/assets/js/site.js?v={{ build.version }}" defer></script>
+  {% if hasForm %}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="/assets/js/contact.js?v={{ build.version }}" defer></script>
+  {% endif %}
+</body>
+</html>

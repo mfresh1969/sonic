@@ -1,0 +1,30 @@
+{
+  // One Worker per site. Workers Builds runs `npm run build` then deploys this.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sonic",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+  // On the Workers Free plan the binding can only send to verified destination addresses.
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "SITE_NAME": "Sonic Transcriptions",
+    "CANONICAL_HOST": "sonictranscriptions.com",
+    "CONTACT_TO": "hello@sonictranscriptions.com",
+    "CONTACT_FROM": "website@sonictranscriptions.com",
+    "THANKS_PATH": "/contact-sonic/"
+  },
+  // Go live: uncomment once the Cloudflare zone is active and the old 20i A/AAAA records are deleted.
+  // "routes": [
+  //   { "pattern": "sonictranscriptions.com", "custom_domain": true },
+  //   { "pattern": "www.sonictranscriptions.com", "custom_domain": true }
+  // ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
